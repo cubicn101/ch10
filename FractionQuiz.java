@@ -1,5 +1,5 @@
 import java.util.Scanner;
-public class FractionQuiz{
+
    //import random? 1-9 or math.random AND RANDOM OPERATOR
    // array[] for  +/ - *S
    //set constructor producing random num&denom
@@ -12,26 +12,76 @@ public class FractionQuiz{
    * 2. check ans, scanner& comparison*/
    
    // call two fraction
-   public static void main(String []agrs){
-      Fraction f1 = new Fraction();
-      Fraction f2 = new Fraction();
+public class FractionQuiz {
 
-      String operator[] ={"+", "-", "*", "/"};
-      int i = (int)(Math.random()*3)+1;
+      public static void main(String[] args) {
+       
+        Scanner in = new Scanner(System.in);
+        int total = 0;
+        int score = 0;
+        boolean playing = true;
+        
+        while(playing){
+        
       
-      // TESTline
-      System.out.println();
-      //out put
-      System.out.println("Let's do a Fraction Quiz!"+ 
-      " CAREFUL: Answer should be in lowest terms:) ");
-      
-      System.out.println(f1 + " "+ operator[i] + " " + f2 + "=");
-      
-      System.out.print("Your answered correctly");
-      System.out.print(", getting out of 100");
-      // how to set correct
-      
-   }
+        Fraction f1 = new Fraction();
+        Fraction f2 = new Fraction();
 
-   
+        String[] operator = {"+", "-", "*", "/"};
+        int i = (int)(Math.random() * 4);
+
+        System.out.println(f1 + " " + operator[i] + " " + f2);
+
+        // Later: calculate correct answer
+        Fraction truevalue;
+        
+        //WRONG: int truevalue;
+        
+        if (i == 0) {
+            
+                truevalue = Fraction.add(f1, f2); 
+                
+        } else if (i == 1) {
+            
+                truevalue = Fraction.subtract(f1, f2);
+                
+        } else if (i == 2) {
+            
+                truevalue = Fraction.multiply(f1, f2);
+                
+        } else {
+            
+                truevalue = Fraction.divide(f1, f2);
+                
+        }
+        // Later: read user's answer
+          String input = in.next();
+          
+          
+        if(input.equals("quit")){
+            
+            playing = false;
+            
+        }else{
+            Fraction answer = new Fraction(input);
+            
+                total++;
+          // Later: check if correct
+            if(truevalue.equals(answer)){
+                score++;
+                System.out.println("Correct!");
+            }else{
+              System.out.println("Wrong! This ans was " + truevalue);
+            }  
+        }
+        
+        
+        
+        
+    }
+        int  finalscore = score/total;
+        double percentage = (double) score / total * 100;
+        System.out.printf("You answered correctly %d / %d, for a score %d of percent ", 
+        score, total, percentage);
+}
 }
