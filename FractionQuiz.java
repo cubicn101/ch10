@@ -15,7 +15,11 @@ import java.util.Scanner;
 public class FractionQuiz {
 
       public static void main(String[] args) {
-       
+		System.out.print("Let the Fraction Quiz Begin.");
+		System.out.println("Answers should be in lowest terms. Good luck!");
+        System.out.println();
+        
+        
         Scanner in = new Scanner(System.in);
         int total = 0;
         int score = 0;
@@ -29,9 +33,11 @@ public class FractionQuiz {
 
         String[] operator = {"+", "-", "*", "/"};
         int i = (int)(Math.random() * 4);
-
-        System.out.println(f1 + " " + operator[i] + " " + f2);
-
+        
+        System.out.println();
+        System.out.print(f1 + " " + operator[i] + " " + f2 +" = ");
+        
+        
         // Later: calculate correct answer
         Fraction truevalue;
         
@@ -63,6 +69,7 @@ public class FractionQuiz {
             playing = false;
             
         }else{
+			
             Fraction answer = new Fraction(input);
             
                 total++;
@@ -81,7 +88,8 @@ public class FractionQuiz {
     }
         int  finalscore = score/total;
         double percentage = (double) score / total * 100;
+        int finalfinal = (int) percentage;
         System.out.printf("You answered correctly %d / %d, for a score %d of percent ", 
-        score, total, percentage);
+        score, total, finalfinal);
 }
 }

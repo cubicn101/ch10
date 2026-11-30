@@ -157,4 +157,10 @@ public class Fraction {
 
         return answer;
     }
+    
+    //Comparison Method
+    public boolean equals(Fraction f){ //implementation not shown
+		return denominator == f.getDenom() 
+		&& numerator == f.getNum();
+    }
 }
